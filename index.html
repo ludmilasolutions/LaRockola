@@ -2,412 +2,413 @@
 <html lang="es-AR">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>AFM Solutions — Software a medida para tu negocio</title>
-  <meta name="description" content="Desarrollo web y mobile, sistemas de gestión, e-commerce e integraciones. Creamos software a medida para hacer crecer tu negocio.">
-  <meta name="theme-color" content="#003366">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="AFM Solutions — Software a medida">
-  <meta property="og:description" content="Desarrollo web y apps, sistemas de gestión, e-commerce e integraciones.">
-  <meta property="og:image" content="assets/og-cover.jpg">
-  <meta property="og:url" content="https://tusitio.example">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>La Rockola — Kiosco | AFM Solutions</title>
+  <meta name="description" content="La Rockola: tu kiosco con estilo neon. Pedí por WhatsApp, delivery o retiro." />
+  <meta name="theme-color" content="#7c3aed" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="La Rockola — Kiosco" />
+  <meta property="og:description" content="Catálogo online, carrito y pedido por WhatsApp." />
+  <meta property="og:image" content="assets/rockola-og.jpg" />
+  <meta property="og:url" content="https://tusitio.example/la-rockola" />
+  <link rel="icon" href="assets/rockola-favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://image.thum.io">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root{
-      --brand:#003366;--brand-2:#004a99;--accent:#ffcc00;--ink:#0b1220;
-      --muted:#6b7280;--bg:#f7f9fc;--card:#ffffff;--border:#e5e7eb;
-      --shadow:0 10px 30px rgba(0,0,0,.09);
-      --gap: clamp(12px, 2.5vw, 24px);
-      --radius: 16px;
+      --bg:#0b0b13; --panel:#101022; --card:#14142a; --muted:#a1a1b5; --text:#f8f8ff;
+      --violet:#7c3aed; --magenta:#e879f9; --cyan:#22d3ee; --amber:#fde047;
+      --ring: 0 0 0 2px rgba(124,58,237,.35), 0 0 22px rgba(124,58,237,.45);
+      --shadow: 0 10px 32px rgba(0,0,0,.45); --radius: 16px; --grid-gap: 16px;
+      --bg-image: url('assets/rockola.jpg');
     }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    html{scroll-behavior:smooth}
-    body{margin:0;font-family:Poppins,system-ui,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-    img{max-width:100%;height:auto;display:block}
-    .container{max-width:1200px;margin:0 auto;padding-inline: clamp(12px, 3vw, 24px)}
-
-    /* Header (sin topbar) */
-    header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:saturate(160%) blur(8px);border-bottom:1px solid var(--border);z-index:50}
-    header .nav-bleed{
-      width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);
-      padding-inline: clamp(12px, 3vw, 24px);
-      padding-block:10px;
-      display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px
+    *{box-sizing:border-box} html,body{height:100%}
+    body{
+      margin:0; font-family: Montserrat, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans';
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(124,58,237,.35), transparent),
+                  radial-gradient(900px 600px at 120% 10%, rgba(34,211,238,.25), transparent),
+                  radial-gradient(600px 600px at 50% 110%, rgba(232,121,249,.20), transparent), var(--bg);
+      color:var(--text); line-height:1.45; overflow-x:hidden;
     }
-    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0;justify-self:start}
-    .brand img{height: clamp(72px, 13vw, 160px); width:auto}
-    .title{font-weight:800;letter-spacing:.2px;font-size:clamp(18px,2.3vw,32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .menu{display:flex;gap:10px;align-items:center;justify-content:center;min-width:0}
-    .menu a{padding:10px 12px;border-radius:10px;color:#1f2937;text-decoration:none;font-weight:600;transition:.2s;white-space:nowrap}
-    .menu a:hover{background:rgba(0,70,150,.08)}
-    .cta{display:flex;gap:10px;align-items:center;justify-content:flex-end}
-    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;border:1px solid var(--border);background:#fff;color:inherit;text-decoration:none;font-weight:700;transition:.25s}
-    .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
-    .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
-    .burger{display:none;border:1px solid var(--border);padding:8px 12px;border-radius:10px;background:#fff}
-    .burger span{display:block;width:20px;height:2px;background:#111;margin:4px 0}
-
-    /* Menu móvil desplegable */
-    #nav.open .menu{
-      position:fixed;left:0;right:0;top:var(--header-h,72px);
-      display:flex;flex-direction:column;gap:8px;
-      background:#fff;border-bottom:1px solid var(--border);
-      padding:12px clamp(12px,3vw,24px);z-index:45
-    }
-
-    /* Hero */
-    .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
-    .hero-wrap{display:grid;grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr);gap:var(--gap);align-items:center;padding-block: clamp(28px, 5vw, 40px)}
-    .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--border);font-size:12px;color:#0009}
-    .h1{font-size:clamp(26px,5vw,48px);line-height:1.1;margin:16px 0 10px;font-weight:800}
-    .lead{font-size:clamp(15px,2.1vw,18px);color:#334155;max-width:70ch;line-height:1.6}
-    .hero-cta{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
-    .illus{position:relative;border:1px solid var(--border);border-radius:20px;min-height: clamp(220px, 36vw, 320px);box-shadow:0 5px 18px rgba(0,0,0,.05);
-           background: radial-gradient(600px 260px at 90% 10%, rgba(0,70,150,.08), transparent 60%),
-                       radial-gradient(900px 300px at -10% -10%, rgba(255,204,0,.14), transparent 60%)}
-    .illus::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,.2));border-radius:20px}
-
-    /* Secciones */
-    section{padding-block: clamp(28px, 5vw, 42px)}
-    .section-title{font-size:clamp(22px,3.4vw,30px);margin:0 0 8px;font-weight:800}
-    .section-sub{color:var(--muted);margin:0 0 22px}
-
-    /* Grid smart */
-    .grid{display:grid;gap:16px}
-    .auto-fit{grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:0 4px 14px rgba(2,6,23,.04);text-decoration:none;color:inherit;transition:.3s}
-    .card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(2,6,23,.12)}
-    .portfolio .item{display:flex;flex-direction:column;gap:12px}
-
-    .thumb{position:relative;aspect-ratio:16/9;border-radius:14px;border:1px solid var(--border);overflow:hidden;background:#eef3fb;box-shadow:0 6px 20px rgba(2,6,23,.06)}
-    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-
-    .meta{display:flex;align-items:center;justify-content:space-between}
-    .meta .tag{font-size:12px;color:var(--brand);font-weight:700}
-    .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:rgba(0,70,150,.08);color:var(--brand);font-weight:600;font-size:12px}
-
-    /* Proceso */
-    #proceso .steps{display:grid;gap:16px;grid-template-columns: repeat(auto-fit, minmax(220px,1fr))}
-    #proceso .step{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;position:relative;overflow:hidden;opacity:0;transform:translateY(12px);transition:.5s}
-    #proceso .step .num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--accent);font-weight:800;margin-bottom:8px}
-
-    /* Form + Footer */
-    form{display:grid;gap:12px;max-width:720px}
-    .field{display:grid;gap:6px}
-    .field input,.field textarea{padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:#fff;font:inherit}
-    .field input:focus,.field textarea:focus{outline:2px solid rgba(0,70,150,.25);border-color:var(--brand-2)}
-    footer{border-top:1px solid var(--border);background:#fff}
-    .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-block:18px;padding-inline: clamp(12px,3vw,24px);color:#4b5563}
-    .wa{position:fixed;right:16px;bottom:16px;z-index:60}
-    .wa a{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:16px;background:#25D366;color:#fff;text-decoration:none;font-weight:800;box-shadow:0 10px 30px rgba(37,211,102,.45)}
-
-    /* Animaciones */
-    .reveal{opacity:0;transform:translateY(12px);transition:opacity .5s, transform .5s}
-    .reveal.show, #proceso .step.show{opacity:1;transform:none}
-
-    /* Responsive extras */
-    @media (max-width:1220px){ .title{display:none} }
-    @media (max-width:980px){ .hero-wrap{grid-template-columns:1fr} }
-    @media (max-width:640px){
-      .menu{display:none}
-      .burger{display:inline-block;justify-self:end}
-    }
-    @media (max-width:420px){
-      .cta .btn:not(.primary){display:none}
-    }
-
-    /* Parche por si quedara CSS viejo que centraba el header */
-    header > .container.nav,
-    header > .container .nav,
-    header .nav{
-      width:100vw !important; max-width:100vw !important;
-      margin-left:calc(50% - 50vw) !important; margin-right:calc(50% - 50vw) !important;
-      padding-left:0 !important; padding-right:clamp(12px,3vw,24px) !important;
-      display:grid !important; grid-template-columns:auto minmax(0,1fr) auto !important; align-items:center !important;
-    }
-    header .brand{justify-self:start !important; margin-left:0 !important}
+    .wrap{max-width:1200px;margin:0 auto;padding:24px} .row{display:grid;gap:var(--grid-gap)}
+    @media(min-width:700px){.row.cols-2{grid-template-columns:1.2fr .8fr}} @media(min-width:900px){.row.cols-3{grid-template-columns:repeat(3,1fr)}}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.06)}
+    .pad-lg{padding:28px} .muted{color:var(--muted)} .center{text-align:center} .right{text-align:right} .grid{display:grid;gap:var(--grid-gap)}
+    .btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:12px 18px;font-weight:700;cursor:pointer;transition:.2s}
+    .btn-primary{background:linear-gradient(90deg, var(--violet), var(--magenta));color:#fff;box-shadow:0 8px 24px rgba(124,58,237,.35)} .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.18)}
+    .neon-text{ text-shadow:0 0 6px rgba(124,58,237,.8), 0 0 22px rgba(232,121,249,.55), 0 0 42px rgba(34,211,238,.45) } .ring{ box-shadow: var(--ring); }
+    header{ position:sticky; top:0; z-index:50; backdrop-filter:saturate(160%) blur(6px); background:linear-gradient(0deg, rgba(11,11,19,.72), rgba(11,11,19,.72)); border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 16px } .brand{ display:flex; align-items:center; gap:12px }
+    .brand img{ width:46px; height:46px; border-radius:50%; object-fit:cover; box-shadow:0 0 0 2px rgba(124,58,237,.5), 0 0 18px rgba(124,58,237,.4) }
+    .brand .t1{ font: 800 20px/1 Space Grotesk; letter-spacing:.6px } .brand .t2{ font: 600 12px/1.2 Montserrat; color:var(--muted) }
+    .cart-btn{ position:relative } .cart-count{ position:absolute; right:-6px; top:-6px; font:800 11px/1 Montserrat; background:var(--amber); color:#1f2937; border-radius:10px; padding:4px 6px }
+    .hero{ position:relative; overflow:hidden; border-bottom:1px solid rgba(255,255,255,.06) } .hero-bg{ position:absolute; inset:0; background:
+        radial-gradient(900px 420px at 5% 0%, rgba(124,58,237,.30), transparent),
+        radial-gradient(900px 420px at 95% 10%, rgba(34,211,238,.25), transparent),
+        linear-gradient(180deg, rgba(20,20,42,.55) 0%, rgba(20,20,42,.85) 50%, rgba(11,11,19,.95) 100%); z-index:0;}
+    .hero.bg-logo::before{ content:""; position:absolute; inset:-20px; z-index:-1; opacity:.7; background: var(--bg) center/cover no-repeat, var(--bg-image) center/cover no-repeat; filter: saturate(110%) contrast(105%); }
+    .hero-inner{ position:relative; z-index:1; display:grid; gap:22px; padding:28px 16px 34px }
+    @media(min-width:800px){ .hero-inner{ grid-template-columns: 1.1fr .9fr; align-items:center; padding:44px 16px 54px } }
+    .logo-big{ width:160px; height:160px; border-radius:50%; object-fit:cover; box-shadow:0 0 0 3px rgba(232,121,249,.5), 0 0 28px rgba(124,58,237,.55); }
+    .hero h1{ margin:10px 0 8px; font: 800 40px/1.05 Space Grotesk } @media(min-width:860px){ .hero h1{ font-size:56px } } .hero p{ margin:0; color:#e6e6ff; max-width:60ch }
+    .badges{ display:flex; flex-wrap:wrap; gap:10px; margin-top:12px } .badge{ font:700 12px/1 Montserrat; padding:8px 12px; border-radius:999px; border:1px dashed rgba(232,121,249,.55); color:#ffe; background:rgba(124,58,237,.18) }
+    .banner{ display:grid; gap:12px; grid-template-columns:1fr 1fr; margin-top:12px } .banner .item{ position:relative; min-height:80px; border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,.06)}
+    .banner .item .bg{ position:absolute; inset:0; background:linear-gradient(45deg, rgba(124,58,237,.4), rgba(232,121,249,.25)), url('assets/banner1.jpg') center/cover no-repeat; filter: blur(1px) saturate(120%); opacity:.9 } .banner .item .txt{ position:relative; padding:14px; font-weight:800 }
+    .tools{ display:flex; flex-direction:column; gap:12px; margin-top:4px } .search{ display:flex; gap:10px } .search input{ flex:1; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); color:#fff; border-radius:12px; padding:12px 14px; font:600 14px/1.2 Montserrat }
+    .chips{ display:flex; flex-wrap:wrap; gap:10px }
+    .catalogo{ padding:18px 0 } .grid-prod{ display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:14px } @media(min-width:720px){ .grid-prod{ grid-template-columns: repeat(3, minmax(0,1fr)) } } @media(min-width:1040px){ .grid-prod{ grid-template-columns: repeat(4, minmax(0,1fr)) } }
+    .prod{ position:relative; background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)); border:1px solid rgba(255,255,255,.06); border-radius:16px; overflow:hidden; box-shadow:var(--shadow); transition:.2s } .prod:hover{ transform:translateY(-2px) }
+    .prod .img{ aspect-ratio:1/1; background:#0f0f1e; position:relative; overflow:hidden } .prod .img img{ width:100%; height:100%; object-fit:cover; filter:saturate(110%); }
+    .prod .info{ padding:12px 12px 14px } .prod .cat{ font: 700 10px/1 Montserrat; letter-spacing:.6px; color:#bfbfe6; text-transform:uppercase }
+    .prod .name{ margin:8px 0 10px; font: 800 15px/1.2 Montserrat } .price{ font: 800 18px/1 Space Grotesk }
+    .add{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px } .add .qty{ display:flex; align-items:center; gap:8px }
+    .qty-btn{ width:30px; height:30px; border-radius:10px; background:rgba(124,58,237,.18); color:#fff; border:1px solid rgba(232,121,249,.35); cursor:pointer }
+    .fav{ position:absolute; right:8px; top:8px; padding:6px 8px; border-radius:10px; border:1px solid rgba(255,255,255,.1); background:rgba(0,0,0,.28); cursor:pointer }
+    .drawer{ position:fixed; top:0; right:-420px; width:420px; max-width:95vw; height:100%; background:rgba(16,16,34,.96); border-left:1px solid rgba(255,255,255,.08); box-shadow:-20px 0 40px rgba(0,0,0,.45); transition: right .28s ease; z-index:80; display:flex; flex-direction:column }
+    .drawer.open{ right:0 } .drawer header{ position:sticky; top:0; background:rgba(16,16,34,.96); border-bottom:1px solid rgba(255,255,255,.06) } .drawer h3{ margin:0; font:800 18px/1 Space Grotesk; padding:16px }
+    .cart-list{ flex:1; overflow:auto; padding:12px } .item{ display:grid; grid-template-columns:56px 1fr auto; gap:10px; align-items:center; padding:10px; border:1px solid rgba(255,255,255,.06); border-radius:12px; margin-bottom:10px }
+    .item img{ width:56px; height:56px; object-fit:cover; border-radius:10px } .item .title{ font:700 14px/1.2 Montserrat } .item .meta{ font:600 12px/1.2 Montserrat; color:#cfd0f5 }
+    .item .controls{ display:flex; gap:8px; align-items:center } .trash{ background:transparent; color:#eee; border:1px solid rgba(255,255,255,.18); border-radius:10px; padding:6px; cursor:pointer }
+    .cart-summary{ border-top:1px dashed rgba(255,255,255,.12); padding:14px; background:rgba(255,255,255,.02) } .row-sum{ display:flex; align-items:center; justify-content:space-between; padding:6px 0 } .row-sum.total{ font:800 20px/1 Space Grotesk }
+    .radio{ display:flex; gap:8px; align-items:center } .checkout{ display:grid; gap:10px; padding:14px }
+    .checkout input, .checkout textarea{ width:100%; border-radius:12px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.06); color:#fff; padding:12px 14px; font:600 13px/1.2 Montserrat }
+    section{ padding:26px 0 } h2.section-title{ font:800 28px/1.2 Space Grotesk; margin:0 0 14px } p.section-lead{ margin:0 0 18px; color:#d9daf7 }
+    .features{ display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:14px } @media(min-width:860px){ .features{ grid-template-columns: repeat(4, minmax(0,1fr)) } }
+    .feat{ border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:16px; background:rgba(255,255,255,.03) }
+    .gallery{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:12px } .gallery img{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:12px; border:1px solid rgba(255,255,255,.08) }
+    .foot{ padding:26px 0 40px; border-top:1px solid rgba(255,255,255,.06); color:#d7d8fb }
   </style>
 </head>
 <body>
-  <!-- Header -->
   <header>
-    <div class="nav-bleed" id="nav">
-      <a class="brand" href="#" aria-label="AFM Solutions">
-        <img src="assets/logo-afm-horizontal.png" alt="AFM Solutions logo">
-        <span class="title">AFM Solutions</span>
-      </a>
-
-      <nav class="menu" aria-label="Principal">
-        <a href="#servicios">Servicios</a>
-        <a href="#portfolio">Trabajos</a>
-        <a href="#proceso">Cómo trabajamos</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
-
-      <div class="cta">
-        <a class="btn primary" href="#contacto">Pedir presupuesto</a>
-        <button class="burger" id="burger" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    <div class="nav wrap">
+      <div class="brand">
+        <img src="assets/rockola.jpg" alt="La Rockola logo" />
+        <div>
+          <div class="t1 neon-text">La Rockola</div>
+          <div class="t2">Kiosco · Delivery & Retiro</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button id="btnToggleBg" class="btn btn-ghost" title="Cambiar fondo">Fondo: Logo</button>
+        <button id="btnOpenCart" class="btn btn-primary cart-btn" title="Ver carrito">
+          <span>Carrito</span>
+          <span id="cartCount" class="cart-count">0</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="container hero-wrap">
-      <div class="reveal">
-        <span class="badge">⚡ Entregas rápidas · Calidad profesional</span>
-        <h1 class="h1">Software a medida para tu negocio</h1>
-        <p class="lead">Desarrollo web y mobile, sistemas de gestión, e-commerce e integraciones. Te ayudamos a vender más y a automatizar procesos.</p>
-        <div class="hero-cta">
-          <a class="btn" href="#portfolio">Ver trabajos</a>
-          <a class="btn primary" href="#contacto">Pedir presupuesto</a>
+  <section class="hero bg-logo" id="hero">
+    <div class="hero-bg"></div>
+    <div class="wrap hero-inner">
+      <div>
+        <img class="logo-big ring" src="assets/rockola.jpg" alt="Logo La Rockola" />
+        <h1 class="neon-text">Pedí en <span style="color:var(--amber)">La Rockola</span></h1>
+        <p>Todo para acompañar la noche: bebidas frías, snacks, golosinas, recargas y más. Hacés tu pedido online y lo preparamos al toque. ¡Delivery o retiro!</p>
+        <div class="badges">
+          <span class="badge">⏰ Abierto 09 a 00</span>
+          <span class="badge">🚚 Envío desde $<span id="envioBadge">600</span></span>
+          <span class="badge">💳 Efectivo · Transferencia</span>
+        </div>
+        <div class="tools" style="margin-top:12px">
+          <div class="search">
+            <input id="searchInput" type="search" placeholder="Buscar producto (ej: Coca, alfajor, papas)..." />
+          </div>
+          <div class="chips" id="chips"></div>
+        </div>
+        <div class="banner">
+          <div class="item card">
+            <div class="bg"></div>
+            <div class="txt">Promo Jukebox: 3x2 en snacks ¡solo hoy!</div>
+          </div>
+          <div class="item card">
+            <div class="bg" style="background-image:linear-gradient(45deg, rgba(34,211,238,.4), rgba(232,121,249,.3)), url('assets/banner2.jpg');"></div>
+            <div class="txt">Recargas de celular y SUBE al instante</div>
+          </div>
         </div>
       </div>
-      <div class="illus reveal"></div>
+
+      <div class="card pad-lg">
+        <h3 style="margin-top:0">Armá tu pedido</h3>
+        <ol class="muted" style="margin:0 0 10px 18px">
+          <li>Elegí productos del catálogo</li>
+          <li>Elegí método: <b>Delivery</b> o <b>Retiro</b></li>
+          <li>Completá tus datos</li>
+          <li>Confirmá por WhatsApp ¡y listo!</li>
+        </ol>
+        <div class="grid" style="gap:10px">
+          <div class="feat">
+            <div class="muted">Tiempo de preparación</div>
+            <div><b>10–20 min</b></div>
+          </div>
+          <div class="feat">
+            <div class="muted">Cobertura</div>
+            <div><b>Radio 3 km</b> desde San Luis 4526</div>
+          </div>
+          <div class="feat">
+            <div class="muted">Envío</div>
+            <div>Desde <b>$<span id="envioHero">600</span></b></div>
+          </div>
+          <div class="feat">
+            <div class="muted">Atención</div>
+            <div>Lun a Sáb <b>09 a 00</b></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Servicios -->
-  <section id="servicios" class="container">
-    <h2 class="section-title reveal">Servicios</h2>
-    <p class="section-sub reveal">Soluciones técnicas que generan resultados.</p>
-    <div class="grid auto-fit">
-      <article class="card reveal"><span class="pill">🌐 Web & PWA</span><h3>Desarrollo Web</h3><p>Landing pages, catálogos, e-commerce, paneles admin, SEO y analytics.</p></article>
-      <article class="card reveal"><span class="pill">📱 Apps</span><h3>Apps y Escritorio</h3><p>Android (PWA/KivyMD) y desktop (Tkinter). Diseño y empaquetado listo.</p></article>
-      <article class="card reveal"><span class="pill">⚙️ Gestión</span><h3>Sistemas a medida</h3><p>Facturación, stock, reportes, roles/usuarios, tickets y cierre de caja.</p></article>
-      <article class="card reveal"><span class="pill">🔌 Integraciones</span><h3>APIs & Automatización</h3><p>WhatsApp, Google Sheets/Drive, Mercado Pago/Stripe, dashboards y bots.</p></article>
+  <section class="catalogo">
+    <div class="wrap">
+      <h2 class="section-title">Catálogo</h2>
+      <p class="section-lead">Precios finales en ARS. Imágenes ilustrativas. Stock sujeto a disponibilidad.</p>
+      <div class="grid-prod" id="grid"></div>
+      <div class="center" style="margin-top:22px">
+        <button class="btn btn-ghost" id="btnVerMas">Cargar más</button>
+      </div>
     </div>
   </section>
 
-  <!-- Portfolio (miniaturas en vivo con <img>) -->
-  <section id="portfolio" class="container portfolio">
-    <h2 class="section-title reveal">Trabajos reales</h2>
-    <p class="section-sub reveal">Visitá los proyectos en producción.</p>
-    <div class="grid auto-fit">
-
-      <!-- PuntoKiosco -->
-      <a class="card item reveal" href="https://puntokiosco.com.ar" target="_blank" rel="noopener">
-        <div class="thumb">
-          <img
-            src="assets/placeholder-16x9.png"
-            alt="PuntoKiosco — vista previa"
-            data-live="https://image.thum.io/get/width/1200/https://puntokiosco.com.ar"
-            data-fallback="assets/portfolio-puntokiosco.jpg"
-            loading="lazy" decoding="async" referrerpolicy="no-referrer">
-        </div>
-        <div class="meta"><strong>PuntoKiosco</strong><span class="tag">Sistema</span></div>
-        <p>Gestión integral de ventas, stock, turnos y cierre de caja.</p>
-      </a>
-
-      <!-- El Tachi -->
-      <a class="card item reveal" href="https://el-tachi.netlify.app" target="_blank" rel="noopener">
-        <div class="thumb">
-          <img
-            src="assets/placeholder-16x9.png"
-            alt="Rotisería El Tachi — vista previa"
-            data-live="https://image.thum.io/get/width/1200/https://el-tachi.netlify.app"
-            data-fallback="assets/portfolio-el-tachi.jpg"
-            loading="lazy" decoding="async" referrerpolicy="no-referrer">
-        </div>
-        <div class="meta"><strong>Rotisería El Tachi</strong><span class="tag">Pedidos</span></div>
-        <p>Menú dinámico, carrito con WhatsApp y banners administrables.</p>
-      </a>
-
-      <!-- Soldarte -->
-      <a class="card item reveal" href="https://soldarte.vercel.app" target="_blank" rel="noopener">
-        <div class="thumb">
-          <img
-            src="assets/placeholder-16x9.png"
-            alt="Soldarte — vista previa"
-            data-live="https://image.thum.io/get/width/1200/https://soldarte.vercel.app"
-            data-fallback="assets/portfolio-soldarte.jpg"
-            loading="lazy" decoding="async" referrerpolicy="no-referrer">
-        </div>
-        <div class="meta"><strong>Soldarte</strong><span class="tag">Landing</span></div>
-        <p>Catálogo de herrería industrial con formulario de presupuestos.</p>
-      </a>
-
-      <!-- MGV -->
-      <a class="card item reveal" href="https://ludmilasolutions.github.io/mgv" target="_blank" rel="noopener">
-        <div class="thumb">
-          <img
-            src="assets/placeholder-16x9.png"
-            alt="MGV — vista previa"
-            data-live="https://image.thum.io/get/width/1200/https://ludmilasolutions.github.io/mgv"
-            data-fallback="assets/portfolio-mgv.jpg"
-            loading="lazy" decoding="async" referrerpolicy="no-referrer">
-        </div>
-        <div class="meta"><strong>MGV</strong><span class="tag">Multi-local</span></div>
-        <p>Plataforma multi-local con catálogo por categorías y pedidos online.</p>
-      </a>
-
-      <!-- Los Amigos -->
-      <a class="card item reveal" href="https://ludmilasolutions.github.io/losamigos/" target="_blank" rel="noopener">
-        <div class="thumb">
-          <img
-            src="assets/placeholder-16x9.png"
-            alt="Los Amigos — vista previa"
-            data-live="https://image.thum.io/get/width/1200/https://ludmilasolutions.github.io/losamigos/"
-            data-fallback="assets/portfolio-los-amigos.jpg"
-            loading="lazy" decoding="async" referrerpolicy="no-referrer">
-        </div>
-        <div class="meta"><strong>Los Amigos</strong><span class="tag">Pedidos</span></div>
-        <p>Carta online con combos, horarios y pedidos por WhatsApp.</p>
-      </a>
-
-      <!-- La Rockola -->
-      <a class="card item reveal" href="https://larockola.netlify.app/" target="_blank" rel="noopener">
-        <div class="thumb">
-          <img
-            src="assets/placeholder-16x9.png"
-            alt="La Rockola — vista previa"
-            data-live="https://image.thum.io/get/width/1200/https://larockola.netlify.app/"
-            data-fallback="assets/portfolio-la-rockola.jpg"
-            loading="lazy" decoding="async" referrerpolicy="no-referrer">
-        </div>
-        <div class="meta"><strong>La Rockola</strong><span class="tag">Landing</span></div>
-        <p>Promos, galería y módulo de reservas con confirmación.</p>
-      </a>
-
+  <section>
+    <div class="wrap">
+      <h2 class="section-title">El mood Rockola</h2>
+      <div class="gallery">
+        <img src="assets/gal1.jpg" alt="mostrador" />
+        <img src="assets/gal2.jpg" alt="neón" />
+        <img src="assets/gal3.jpg" alt="refrigerados" />
+        <img src="assets/gal4.jpg" alt="snacks" />
+        <img src="assets/gal5.jpg" alt="bebidas" />
+        <img src="assets/gal6.jpg" alt="golosinas" />
+      </div>
     </div>
   </section>
 
-  <!-- Proceso -->
-  <section id="proceso" class="container">
-    <h2 class="section-title reveal">Cómo trabajamos</h2>
-    <p class="section-sub reveal">Proceso claro, entregas a tiempo y soporte post-lanzamiento.</p>
-    <div class="steps">
-      <div class="step"><div class="num">1</div><h3>Consulta</h3><p>Reunión breve para entender objetivos, alcance y tiempos.</p></div>
-      <div class="step"><div class="num">2</div><h3>Propuesta</h3><p>Roadmap simple por etapas, plazos y presupuesto cerrado.</p></div>
-      <div class="step"><div class="num">3</div><h3>Desarrollo</h3><p>Diseño + código con entregas parciales y feedback continuo.</p></div>
-      <div class="step"><div class="num">4</div><h3>Entrega</h3><p>Deploy, capacitación corta y soporte para asegurar resultados.</p></div>
-    </div>
-  </section>
-
-  <!-- Contacto -->
-  <section id="contacto" class="container">
-    <h2 class="section-title reveal">Contacto</h2>
-    <p class="section-sub reveal">Contanos qué necesitás y te respondemos a la brevedad.</p>
-    <form id="contactForm">
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
-        <div class="field"><label>Nombre</label><input required name="name" placeholder="Tu nombre"></div>
-        <div class="field"><label>Email</label><input required type="email" name="email" placeholder="tunombre@mail.com"></div>
-        <div class="field"><label>Teléfono (opcional)</label><input name="phone" placeholder="Ej. +54 9 341..."></div>
+  <footer class="foot">
+    <div class="wrap row cols-3">
+      <div>
+        <div class="brand" style="margin-bottom:8px">
+          <img src="assets/rockola.jpg" alt="La Rockola logo" />
+          <div>
+            <div class="t1">La Rockola</div>
+            <div class="t2">San Luis 4526 · Rosario</div>
+          </div>
+        </div>
+        <div class="muted">Atención Lun a Sáb 09–00. Domingo sujeto a disponibilidad.</div>
       </div>
-      <div class="field"><label>Mensaje</label><textarea required name="message" rows="5" placeholder="Contanos sobre tu proyecto…"></textarea></div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap">
-        <button class="btn primary" type="submit">Enviar mensaje</button>
-        <a class="btn" id="btnWsp" href="#">WhatsApp</a>
+      <div>
+        <div class="muted">Contacto</div>
+        <div>WhatsApp: <a id="waLinkFoot" href="#" style="color:#fff;text-decoration:underline">+54 9 341 000 0000</a></div>
+        <div style="margin-top:8px">Email: <a href="mailto:contacto@larockola.com" style="color:#fff">contacto@larockola.com</a></div>
       </div>
-      <p id="formMsg" style="margin:10px 0 0;color:var(--muted)"></p>
-    </form>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="foot">
-      <div style="display:flex;align-items:center;gap:10px">
-        <img src="assets/favicon.png" alt="AFM icon" width="24" height="24">
-        <span>© <span id="y"></span> AFM Solutions. Todos los derechos reservados.</span>
-      </div>
-      <div style="display:flex;gap:12px">
-        <a class="btn" href="mailto:contactoafmsolutions@gmail.com" aria-label="Email">✉</a>
-        <a class="btn" href="tel:+543417558966" aria-label="Teléfono">📞</a>
-        <a class="btn" href="https://wa.me/543417558966" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+      <div class="right">
+        <div class="muted">Hecho con ❤ por AFM Solutions</div>
+        <div class="muted">© <span id="year"></span> La Rockola</div>
       </div>
     </div>
   </footer>
 
-  <!-- WhatsApp flotante -->
-  <div class="wa"><a id="waFloat" href="https://wa.me/543417558966?text=Hola%20AFM%20Solutions,%20quiero%20un%20presupuesto" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a></div>
+  <aside id="drawer" class="drawer" aria-hidden="true" aria-label="Carrito">
+    <header><h3>Tu carrito</h3><button class="btn btn-ghost" id="btnCloseCart">Cerrar</button></header>
+    <div class="cart-list" id="cartList"></div>
+    <div class="cart-summary">
+      <div class="row-sum"><span>Subtotal</span><b id="sumSubtotal">$0</b></div>
+      <div class="row-sum"><span>Envío</span><b id="sumEnvio">$0</b></div>
+      <div class="row-sum total"><span>Total</span><b id="sumTotal">$0</b></div>
+    </div>
+    <div class="checkout">
+      <div class="grid" style="gap:10px">
+        <label class="radio"><input type="radio" name="method" value="delivery" checked> Delivery</label>
+        <label class="radio"><input type="radio" name="method" value="retiro"> Retiro por el local</label>
+      </div>
+      <input id="inpNombre" placeholder="Tu nombre" />
+      <input id="inpTelefono" placeholder="Tu WhatsApp" />
+      <input id="inpDireccion" placeholder="Dirección (si es delivery)" />
+      <textarea id="inpNotas" rows="3" placeholder="Notas para el pedido (timbre, piso, referencias)"></textarea>
+      <div class="muted" style="font-size:12px">El pedido se confirma por WhatsApp. No te vamos a spamear 🙂</div>
+      <button class="btn btn-primary" id="btnWsp">Confirmar por WhatsApp</button>
+    </div>
+  </aside>
 
-  <!-- Datos estructurados -->
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Organization","name":"AFM Solutions","url":"https://tusitio.example","logo":"https://tusitio.example/assets/logo-afm-horizontal.png","contactPoint":[{"@type":"ContactPoint","contactType":"sales","email":"contactoafmsolutions@gmail.com","telephone":"+543417558966","areaServed":"AR","availableLanguage":["es","en"]}]}
-  </script>
-
-  <!-- JS -->
   <script>
-    // Año en el footer
-    document.getElementById('y').textContent = new Date().getFullYear();
+  ;(()=>{
+    // ===== Config mínima editable =====
+    const NAME = "La Rockola";
+    const PHONE = "5493410000000";      // solo números con código de país
+    const ENVIO_COST = 600;             // precio de envío por delivery
+    const qs = (s,el=document)=>el.querySelector(s);
+    const qsa= (s,el=document)=>[...el.querySelectorAll(s)];
+    const $$ = (t,p={})=>Object.assign(document.createElement(t),p);
+    const fmt = n=>n.toLocaleString("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0});
 
-    // Burger + alto dinámico del header para el overlay móvil
-    const nav = document.getElementById('nav');
-    const burger = document.getElementById('burger');
-    function setHeaderHeightVar(){
-      const h = nav.getBoundingClientRect().height;
-      document.documentElement.style.setProperty('--header-h', h + 'px');
+    const state = {
+      productos: [
+        {id:"p1", nombre:"Coca Cola 1.5L", precio:3600, categoria:"Bebidas", img:"assets/gal5.jpg"},
+        {id:"p2", nombre:"Pepsi 2.25L", precio:3900, categoria:"Bebidas", img:"assets/gal5.jpg"},
+        {id:"p3", nombre:"Agua sin gas 1.5L", precio:1200, categoria:"Bebidas", img:"assets/gal3.jpg"},
+        {id:"p4", nombre:"Papas clásicas 130g", precio:2200, categoria:"Snacks",  img:"assets/gal4.jpg"},
+        {id:"p5", nombre:"Maní salado 100g",   precio:950,  categoria:"Snacks",  img:"assets/gal4.jpg"},
+        {id:"p6", nombre:"Chocolate relleno",  precio:1800, categoria:"Golosinas",img:"assets/gal6.jpg"},
+        {id:"p7", nombre:"Caramelos surtidos", precio:850,  categoria:"Golosinas",img:"assets/gal6.jpg"},
+        {id:"p8", nombre:"Detergente 500ml",  precio:1400, categoria:"Limpieza", img:"assets/gal2.jpg"},
+        {id:"p9", nombre:"Jabón de tocador",  precio:700,  categoria:"Limpieza", img:"assets/gal2.jpg"},
+        {id:"p10",nombre:"Cigarrillos caja",  precio:5200, categoria:"Cigarrillos", img:"assets/gal1.jpg"},
+        {id:"p11",nombre:"Encendedor",        precio:900,  categoria:"Varios", img:"assets/gal1.jpg"},
+        {id:"p12",nombre:"Galletitas dulces", precio:1300, categoria:"Snacks", img:"assets/gal4.jpg"},
+        {id:"p13",nombre:"Chicles menta",     precio:700,  categoria:"Golosinas", img:"assets/gal6.jpg"},
+        {id:"p14",nombre:"Pilas AA x4",       precio:2800, categoria:"Varios", img:"assets/gal1.jpg"},
+        {id:"p15",nombre:"Recarga celular",   precio:1000, categoria:"Recargas", img:"assets/gal2.jpg"}
+      ],
+      categorias: ["Todos","Bebidas","Snacks","Golosinas","Limpieza","Cigarrillos","Varios","Recargas"],
+      cart: [], search:"", category:"Todos", page:1, perPage:12, bg:"logo"
+    };
+
+    document.addEventListener("DOMContentLoaded", init);
+    function init(){
+      // Footer year and contact
+      qs("#year").textContent = new Date().getFullYear();
+      qs("#waLinkFoot").href = `https://wa.me/${PHONE}`;
+      qs("#envioBadge").textContent = ENVIO_COST;
+      qs("#envioHero").textContent = ENVIO_COST;
+      // Chips + grid
+      renderChips(); filterAndRender();
+      // Listeners
+      qs("#btnOpenCart").addEventListener("click", openCart);
+      qs("#btnCloseCart").addEventListener("click", closeCart);
+      qs("#btnWsp").addEventListener("click", toWhatsApp);
+      qs("#btnVerMas").addEventListener("click", ()=>{ state.page++; filterAndRender(true) });
+      qs("#searchInput").addEventListener("input", (e)=>{ state.search = e.target.value.trim(); state.page=1; filterAndRender(); });
+      // Fondo toggle
+      qs("#btnToggleBg").addEventListener("click", ()=>{ state.bg = state.bg==="logo"?"grad":"logo"; applyHeroBg(); });
+      applyHeroBg();
+      updateCartCount();
     }
-    setHeaderHeightVar();
-    window.addEventListener('resize', setHeaderHeightVar, {passive:true});
-    burger?.addEventListener('click',()=> {
-      nav.classList.toggle('open');
-      setHeaderHeightVar();
-    });
+    function applyHeroBg(){
+      const hero = qs("#hero");
+      (state.bg==="logo") ? hero.classList.add("bg-logo") : hero.classList.remove("bg-logo");
+      qs("#btnToggleBg").textContent = "Fondo: " + (state.bg==="logo"?"Logo":"Gradiente");
+    }
 
-    // Config contacto
-    const CONFIG = { WHATSAPP_NUMBER:'543417558966', WHATSAPP_PREFIX:'Hola AFM Solutions, quiero un presupuesto', EMAIL_TO:'contactoafmsolutions@gmail.com' };
+    // Catálogo
+    function renderChips(){
+      const cont = qs("#chips"); cont.innerHTML = "";
+      for(const cat of state.categorias){
+        const el = $$("button", { className:"chip"+(state.category===cat?" active":""), textContent: cat });
+        el.addEventListener("click",()=>{ state.category=cat; state.page=1; [...cont.children].forEach(c=>c.classList.remove("active")); el.classList.add("active"); filterAndRender(); });
+        cont.appendChild(el);
+      }
+    }
+    function filterAndRender(append=false){
+      const search = state.search.toLowerCase();
+      let arr = state.productos.filter(p=> (state.category==="Todos" || p.categoria===state.category) && p.nombre.toLowerCase().includes(search));
+      state.filtered = arr;
+      renderGrid(append);
+    }
+    function renderGrid(append=false){
+      const grid = qs("#grid"); if(!append) grid.innerHTML = "";
+      const items = state.filtered.slice(0, state.page*state.perPage);
+      for(const p of items){
+        const card = $$("article", { className:"prod card" });
+        const img = $$("div", { className:"img" });
+        img.appendChild($$("img", {src:p.img, alt:p.nombre}));
+        const info = $$("div", { className:"info" });
+        info.innerHTML = \`
+          <div class="cat">\${p.categoria}</div>
+          <div class="name">\${p.nombre}</div>
+          <div class="add">
+            <div class="price">\${fmt(p.precio)}</div>
+            <div class="qty">
+              <button class="qty-btn" data-act="menos">−</button>
+              <input type="number" min="1" value="1" style="width:54px; text-align:center; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); color:#fff; border-radius:10px; padding:6px 8px; font:700 13px/1 Montserrat" />
+              <button class="qty-btn" data-act="mas">+</button>
+              <button class="btn btn-primary" data-act="add">Agregar</button>
+            </div>
+          </div>\`;
+        const fav = $$("button", { className:"fav", innerHTML:"❤" });
+        fav.addEventListener("click", ()=>fav.classList.toggle("ring"));
+        card.append(img, info, fav);
+        const qtyInput = info.querySelector("input[type=number]");
+        info.querySelector('[data-act="menos"]').addEventListener("click", ()=>{ qtyInput.value = Math.max(1, Number(qtyInput.value)-1) });
+        info.querySelector('[data-act="mas"]').addEventListener("click", ()=>{ qtyInput.value = Number(qtyInput.value)+1 });
+        info.querySelector('[data-act="add"]').addEventListener("click", ()=> addToCart(p, Number(qtyInput.value)) );
+        grid.appendChild(card);
+      }
+      qs("#btnVerMas").classList.toggle("hidden", state.filtered.length <= state.page*state.perPage);
+    }
 
-    // WhatsApp desde form
-    document.getElementById('btnWsp').addEventListener('click',(e)=>{
-      e.preventDefault();
-      const f = new FormData(document.getElementById('contactForm'));
-      const msg = `${CONFIG.WHATSAPP_PREFIX}%0A%0A`
-        + `Nombre: ${encodeURIComponent(f.get('name')||'')}` + `%0A`
-        + `Email: ${encodeURIComponent(f.get('email')||'')}` + `%0A`
-        + `Teléfono: ${encodeURIComponent(f.get('phone')||'')}` + `%0A`
-        + `Mensaje: ${encodeURIComponent(f.get('message')||'')}`;
-      window.open(`https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${msg}`,'_blank');
-    });
+    // Carrito
+    function updateCartCount(){ qs("#cartCount").textContent = state.cart.reduce((a,it)=>a+it.qty,0); }
+    function addToCart(p, qty=1){
+      const found = state.cart.find(it=> it.id===p.id);
+      if(found) found.qty += qty; else state.cart.push({ id:p.id, nombre:p.nombre, precio:p.precio, img:p.img, qty });
+      renderCartList(); updateSummary(); updateCartCount(); openCart();
+    }
+    function changeQty(id, delta){
+      const it = state.cart.find(x=>x.id===id); if(!it) return;
+      it.qty = Math.max(1, it.qty + delta); renderCartList(); updateSummary(); updateCartCount();
+    }
+    function removeFromCart(id){ state.cart = state.cart.filter(it=> it.id!==id ); renderCartList(); updateSummary(); updateCartCount(); }
+    function renderCartList(){
+      const list = qs("#cartList"); list.innerHTML = "";
+      if(state.cart.length===0){ list.innerHTML = '<div class="muted" style="text-align:center; padding:14px">Tu carrito está vacío. Sumá algo del catálogo 😉</div>'; return; }
+      for(const it of state.cart){
+        const row = $$("div", { className:"item" });
+        row.appendChild($$("img", { src: it.img, alt: it.nombre }));
+        const info = $$("div"); info.innerHTML = '<div class="title">'+it.nombre+'</div><div class="meta">'+fmt(it.precio)+' · x'+it.qty+'</div>';
+        const ctr = $$("div", { className:"controls" });
+        const btnM = $$("button",{ className:"qty-btn", textContent:"−" });
+        const btnP = $$("button",{ className:"qty-btn", textContent:"+" });
+        const btnd = $$("button",{ className:"trash", innerHTML:"🗑️" });
+        btnM.addEventListener("click", ()=>changeQty(it.id,-1));
+        btnP.addEventListener("click", ()=>changeQty(it.id, 1));
+        btnd.addEventListener("click", ()=>removeFromCart(it.id));
+        ctr.append(btnM, btnP, btnd);
+        row.append(info, ctr);
+        list.appendChild(row);
+      }
+    }
+    function getMethod(){ return (qs('[name="method"]:checked')||{}).value || "delivery" }
+    function getSummary(){
+      const subtotal = state.cart.reduce((a,it)=> a + (it.precio*it.qty), 0);
+      const envio = getMethod()==="delivery" ? ENVIO_COST : 0;
+      return { subtotal, envio, total: subtotal + envio };
+    }
+    function updateSummary(){
+      const s = getSummary();
+      qs("#sumSubtotal").textContent = fmt(s.subtotal);
+      qs("#sumEnvio").textContent = fmt(s.envio);
+      qs("#sumTotal").textContent = fmt(s.total);
+    }
 
-    // Mailto sin backend
-    document.getElementById('contactForm').addEventListener('submit',(e)=>{
-      e.preventDefault();
-      const f = new FormData(e.target);
-      const subject = 'Nuevo contacto desde AFM Solutions';
-      const body = `Nombre: ${f.get('name')}
-Email: ${f.get('email')}
-Teléfono: ${f.get('phone')||''}
+    // Drawer
+    function openCart(){ qs("#drawer").classList.add("open"); qs("#drawer").setAttribute("aria-hidden","false"); }
+    function closeCart(){ qs("#drawer").classList.remove("open"); qs("#drawer").setAttribute("aria-hidden","true"); }
 
-Mensaje:
-${f.get('message')}`;
-      window.location.href = `mailto:${CONFIG.EMAIL_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      document.getElementById('formMsg').textContent = 'Abriendo tu cliente de email…';
-    });
-
-    // Reveal + carga perezosa de miniaturas reales (con <img> y fallback)
-    const io = new IntersectionObserver((entries)=>{
-      entries.forEach((e)=>{
-        if(!e.isIntersecting) return;
-        e.target.classList.add('show');
-
-        // Carga de <img data-live>
-        const pic = e.target.querySelector('.thumb img[data-live]');
-        if (pic) {
-          let live = pic.getAttribute('data-live') || '';
-          // Cache buster por si thum.io tiene una versión vieja
-          live += (live.includes('?') ? '&' : '?') + 'ts=' + Date.now();
-          const fallback = pic.getAttribute('data-fallback');
-
-          pic.addEventListener('error', ()=>{
-            if (fallback) pic.src = fallback; // deja el placeholder si también falla
-          });
-
-          pic.src = live;
-          pic.removeAttribute('data-live');
-        }
-
-        io.unobserve(e.target);
-      });
-    },{rootMargin:'200px 0px', threshold:0.05});
-
-    document.querySelectorAll('.reveal, .card, #proceso .step').forEach(el=>io.observe(el));
+    // WhatsApp
+    function toWhatsApp(){
+      if(state.cart.length===0){ alert("El carrito está vacío. Sumá productos para continuar."); return }
+      const nombre = qs("#inpNombre").value.trim();
+      const tel = qs("#inpTelefono").value.trim();
+      const dir = qs("#inpDireccion").value.trim();
+      const notas = qs("#inpNotas").value.trim();
+      const method = getMethod();
+      if(!nombre){ alert("Escribí tu nombre."); return }
+      if(method==="delivery" && !dir){ alert("Escribí la dirección para el delivery."); return }
+      const itemsTxt = state.cart.map(it=>'• '+it.nombre+' ×'+it.qty+' – '+fmt(it.precio*it.qty)).join('%0A');
+      const s = getSummary();
+      const head = '*'+encodeURIComponent(NAME)+'*%0A';
+      const datos = 'Nombre: '+encodeURIComponent(nombre)+'%0A' + (tel?('Tel: '+encodeURIComponent(tel)+'%0A'):'') +
+                    'Método: '+(method==='delivery'?'Delivery':'Retiro')+'%0A' + (method==='delivery'?('Dirección: '+encodeURIComponent(dir)+'%0A'):'') +
+                    (notas?('Notas: '+encodeURIComponent(notas)+'%0A'):'');
+      const montos = 'Subtotal: '+encodeURIComponent(fmt(s.subtotal))+'%0A' +
+                     'Envío: '+encodeURIComponent(fmt(s.envio))+'%0A' +
+                     '*TOTAL: '+encodeURIComponent(fmt(s.total))+'*';
+      const msg = head + datos + '%0A*Pedido:*%0A' + itemsTxt + '%0A%0A' + montos + '%0A';
+      const url = 'https://wa.me/'+PHONE+'?text='+msg;
+      window.open(url, '_blank');
+    }
+  })();
   </script>
 </body>
 </html>
